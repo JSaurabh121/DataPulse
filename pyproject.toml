@@ -1,0 +1,24 @@
+[project]
+name = "datapulse"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "pandas>=2.2,<3.0",
+    "sqlalchemy>=2.0,<3.0",
+    "psycopg2-binary>=2.9",
+    "python-dotenv>=1.0",
+    "pytest>=9.2.0",
+    "pyarrow>=26.0.1",
+    "dbt-postgres>=1.11.0",
+    "pyspark==4.0.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

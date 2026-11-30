@@ -1,0 +1,39 @@
+
+version: 2
+
+models:
+  - name: mart_customer_lifetime_value
+    description: "Customer lifetime value analytical mart."
+    columns:
+      - name: customer_unique_id
+        data_tests:
+          - unique
+          - not_null
+
+      - name: total_orders
+        data_tests:
+          - not_null
+
+      - name: lifetime_revenue
+        data_tests:
+          - not_null
+
+  - name: mart_daily_revenue
+    description: "Daily delivered revenue analytical mart."
+    columns:
+      - name: purchase_date
+        data_tests:
+          - unique
+          - not_null
+
+      - name: delivered_orders
+        data_tests:
+          - not_null
+
+  - name: mart_seller_performance
+    description: "Seller performance analytical mart."
+    columns:
+      - name: seller_id
+        data_tests:
+          - unique
+          - not_null

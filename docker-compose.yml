@@ -1,0 +1,74 @@
+
+services:
+  postgres:
+    image: postgres:16
+    container_name: datapulse-postgres
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_DB: datapulse
+      POSTGRES_USER: datapulse_user
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+
+    ports:
+      - "5432:5432"
+
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U datapulse_user -d datapulse
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+    mem_limit: 2g
+
+  airflow:
+    build:
+      context: .
+      dockerfile: Dockerfile.airflow
+
+    image: datapulse-airflow:local
+    container_name: datapulse-airflow
+    restart: unless-stopped
+    command: standalone
+
+    ports:
+      - "8080:8080"
+
+    environment:
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      PYTHONPATH: /opt/airflow/project
+      DATABASE_URL: postgresql+psycopg2://datapulse_user:${POSTGRES_PASSWORD}@postgres:5432/datapulse
+      DBT_HOST: postgres
+      DBT_USER: datapulse_user
+      DBT_PASSWORD: ${POSTGRES_PASSWORD}
+      DBT_PORT: "5432"
+      DBT_DATABASE: datapulse
+      DBT_PROFILES_DIR: /opt/airflow/project/dbt
+    
+      
+    volumes:
+      - ./orchestration/dags:/opt/airflow/dags
+      - ./ingestion:/opt/airflow/project/ingestion
+      - ./quality:/opt/airflow/project/quality
+      - ./spark:/opt/airflow/project/spark
+      - ./warehouse:/opt/airflow/project/warehouse
+      - ./data/raw:/opt/airflow/project/data/raw
+      - ./data/lake:/opt/airflow/project/data/lake
+      - ./dbt:/opt/airflow/project/dbt
+      - ./pyproject.toml:/opt/airflow/project/pyproject.toml
+      - ./uv.lock:/opt/airflow/project/uv.lock
+      - airflow_data:/opt/airflow
+
+
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  postgres_data:
+  airflow_data:

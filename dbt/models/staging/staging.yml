@@ -1,0 +1,56 @@
+
+version: 2
+
+models:
+  - name: stg_fact_orders
+    description: "Staging view for the Gold fact orders dataset."
+    columns:
+      - name: order_id
+        description: "Unique identifier for an order."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: customer_id
+        description: "Customer identifier associated with the order."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_customers')
+                field: customer_id
+
+      - name: order_status
+        data_tests:
+          - not_null
+
+      - name: is_delivered
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [true, false]
+
+  - name: stg_customers
+    description: "Staging view for customer dimension."
+    columns:
+      - name: customer_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: stg_sellers
+    description: "Staging view for seller performance."
+    columns:
+      - name: seller_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: stg_daily_revenue
+    description: "Staging view for daily revenue."
+    columns:
+      - name: purchase_date
+        data_tests:
+          - unique
+          - not_null

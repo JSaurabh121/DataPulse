@@ -1,0 +1,31 @@
+
+version: 2
+
+models:
+  - name: int_engine_reconciliation
+    description: >
+      Compares row counts between Pandas and PySpark
+      Gold warehouse outputs.
+
+    columns:
+      - name: table_name
+        description: Name of the Gold dataset.
+        data_tests:
+          - unique
+          - not_null
+
+      - name: pandas_rows
+        data_tests:
+          - not_null
+
+      - name: spark_rows
+        data_tests:
+          - not_null
+
+      - name: reconciliation_status
+        description: Whether both processing engines agree.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['MATCH']

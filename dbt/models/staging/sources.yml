@@ -1,0 +1,24 @@
+
+version: 2
+
+sources:
+  - name: warehouse
+    schema: analytics
+    description: "Gold datasets loaded into the PostgreSQL analytics schema."
+
+    tables:
+      - name: fact_orders
+      - name: customer_lifetime_value
+      - name: seller_performance
+      - name: daily_revenue
+      - name: dim_customers
+  
+  - name: warehouse_spark
+    description: "PySpark Gold warehouse datasets."
+    schema: analytics_spark
+    tables:
+      - name: fact_orders
+      - name: customer_lifetime_value
+      - name: seller_performance
+      - name: daily_revenue
+      - name: dim_customers
