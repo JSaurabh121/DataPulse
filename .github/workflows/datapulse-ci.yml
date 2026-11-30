@@ -1,0 +1,58 @@
+
+name: DataPulse CI
+
+on:
+  push:
+    branches:
+      - main
+      - master
+
+  pull_request:
+    branches:
+      - main
+      - master
+
+  workflow_dispatch:
+
+jobs:
+  validate:
+    name: Validate DataPulse
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v6
+
+      - name: Install dependencies
+        run: uv sync --frozen
+
+      - name: Check Python syntax
+        run: |
+          uv run python -m compileall \
+            ingestion \
+            quality \
+            spark \
+            warehouse
+
+      - name: Validate dbt project
+        env:
+          DBT_HOST: localhost
+          DBT_USER: datapulse_user
+          DBT_PASSWORD: ci-placeholder
+          DBT_PORT: "5432"
+          DBT_DATABASE: datapulse
+        run: |
+          uv run dbt parse \
+            --project-dir dbt \
+            --profiles-dir dbt
+
+      - name: CI completed
+        run: echo "DataPulse CI validation completed successfully!"
