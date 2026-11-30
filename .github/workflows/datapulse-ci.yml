@@ -3,15 +3,9 @@ name: DataPulse CI
 
 on:
   push:
-    branches:
-      - main
-      - master
-
+    branches: [main]
   pull_request:
-    branches:
-      - main
-      - master
-
+    branches: [main]
   workflow_dispatch:
 
 jobs:
@@ -37,22 +31,31 @@ jobs:
       - name: Check Python syntax
         run: |
           uv run python -m compileall \
-            ingestion \
-            quality \
-            spark \
-            warehouse
+            ingestion quality spark warehouse
+
+      - name: Create temporary dbt profile
+        run: |
+          cat > dbt/profiles.yml <<'EOF'
+          datapulse_warehouse:
+            target: dev
+            outputs:
+              dev:
+                type: postgres
+                host: localhost
+                user: datapulse_user
+                password: ci-placeholder
+                port: 5432
+                dbname: datapulse
+                schema: analytics
+                threads: 4
+                connect_timeout: 10
+          EOF
 
       - name: Validate dbt project
-        env:
-          DBT_HOST: localhost
-          DBT_USER: datapulse_user
-          DBT_PASSWORD: ci-placeholder
-          DBT_PORT: "5432"
-          DBT_DATABASE: datapulse
         run: |
           uv run dbt parse \
             --project-dir dbt \
             --profiles-dir dbt
 
       - name: CI completed
-        run: echo "DataPulse CI validation completed successfully!"
+        run: echo "DataPulse CI validation completed!"
