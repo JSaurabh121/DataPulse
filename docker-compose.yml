@@ -42,15 +42,21 @@ services:
     environment:
       AIRFLOW__CORE__LOAD_EXAMPLES: "false"
       PYTHONPATH: /opt/airflow/project
+
       DATABASE_URL: postgresql+psycopg2://datapulse_user:${POSTGRES_PASSWORD}@postgres:5432/datapulse
+
       DBT_HOST: postgres
       DBT_USER: datapulse_user
       DBT_PASSWORD: ${POSTGRES_PASSWORD}
       DBT_PORT: "5432"
       DBT_DATABASE: datapulse
       DBT_PROFILES_DIR: /opt/airflow/project/dbt
-    
-      
+
+      AWS_DEFAULT_REGION: ap-south-1
+      AWS_S3_BUCKET: datapulse-olist-data-lake-unique
+      AWS_SHARED_CREDENTIALS_FILE: /home/airflow/.aws/credentials
+      AWS_CONFIG_FILE: /home/airflow/.aws/config
+
     volumes:
       - ./orchestration/dags:/opt/airflow/dags
       - ./ingestion:/opt/airflow/project/ingestion
@@ -63,11 +69,65 @@ services:
       - ./pyproject.toml:/opt/airflow/project/pyproject.toml
       - ./uv.lock:/opt/airflow/project/uv.lock
       - airflow_data:/opt/airflow
-
+      - ./storage:/opt/airflow/project/storage
+      - "${USERPROFILE}/.aws:/home/airflow/.aws:ro"
 
     depends_on:
       postgres:
         condition: service_healthy
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+
+    image: datapulse-api:local
+    container_name: datapulse-api
+    restart: unless-stopped
+
+    ports:
+      - "8000:8000"
+
+    environment:
+      DATABASE_URL: postgresql+psycopg2://datapulse_user:${POSTGRES_PASSWORD}@postgres:5432/datapulse
+
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=5)"
+      interval: 15s
+      timeout: 10s
+      retries: 5
+      start_period: 20s
+
+    mem_limit: 1g
+
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+
+    image: datapulse-frontend:local
+    container_name: datapulse-frontend
+    restart: unless-stopped
+
+    ports:
+      - "8501:8501"
+
+    environment:
+      DATAPULSE_API_URL: http://api:8000
+
+    depends_on:
+      api:
+        condition: service_healthy
+
+    mem_limit: 1g
 
 volumes:
   postgres_data:

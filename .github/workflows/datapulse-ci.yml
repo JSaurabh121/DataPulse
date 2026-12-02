@@ -1,5 +1,5 @@
 
-name: DataPulse CI
+name: dataPulse CI
 
 on:
   push:
@@ -32,6 +32,9 @@ jobs:
         run: |
           uv run python -m compileall \
             ingestion quality spark warehouse
+
+      - name: Run automated tests
+        run: uv run python -m pytest tests/ -v
 
       - name: Create temporary dbt profile
         run: |

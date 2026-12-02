@@ -17,7 +17,7 @@ DEFAULT_ARGS = {
 
 with DAG(
     dag_id="datapulse_olist_pipeline",
-    description="End-to-end Olist Data Engineering Pipeline",
+    description="End-to-end Olist Data Engineering Pipeline with AWS S3",
     start_date=pendulum.datetime(
         2026, 11, 29, tz="Asia/Kolkata"
     ),
@@ -31,6 +31,8 @@ with DAG(
         "data-engineering",
         "lakehouse",
         "dbt",
+        "aws",
+        "s3",
     ],
 ) as dag:
 
@@ -112,6 +114,15 @@ print('All 9 Olist source files are available.')
         """,
     )
 
+    upload_to_s3 = BashOperator(
+        task_id="upload_to_s3",
+        bash_command=f"""
+        set -e
+        cd {PROJECT_DIR}
+        python -m storage.upload_data_lake
+        """,
+    )
+
     load_analytics_warehouse = BashOperator(
         task_id="load_analytics_warehouse",
         bash_command=f"""
@@ -150,6 +161,7 @@ print('All 9 Olist source files are available.')
         >> bronze_ingestion
         >> silver_transformation
         >> gold_transformation
+        >> upload_to_s3
         >> load_analytics_warehouse
         >> dbt_run
         >> dbt_test

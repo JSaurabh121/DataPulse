@@ -1,0 +1,209 @@
+{
+  "project": "DataPulse",
+  "schema": "analytics",
+  "generated_at": "2026-12-01T06:01:45.662985+00:00",
+  "status": "SUCCESS",
+  "tables": [
+    {
+      "table": "fact_orders",
+      "status": "SUCCESS",
+      "checks": [
+        {
+          "check": "null_keys:order_id",
+          "status": "PASSED",
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "check": "duplicate_keys:order_id",
+          "status": "PASSED",
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "check": "valid_values:order_status",
+          "status": "PASSED",
+          "actual": 0,
+          "expected": 0,
+          "allowed_values": [
+            "approved",
+            "canceled",
+            "created",
+            "delivered",
+            "invoiced",
+            "processing",
+            "shipped",
+            "unavailable"
+          ]
+        }
+      ],
+      "row_count": 99441,
+      "errors": []
+    },
+    {
+      "table": "customer_lifetime_value",
+      "status": "SUCCESS",
+      "checks": [
+        {
+          "check": "null_keys:customer_unique_id",
+          "status": "PASSED",
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "check": "duplicate_keys:customer_unique_id",
+          "status": "PASSED",
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "check": "non_negative:total_orders",
+          "status": "PASSED",
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "check": "non_negative:lifetime_value",
+          "status": "PASSED",
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "check": "non_negative:average_order_value",
+          "status": "PASSED",
+          "actual": 0,
+          "expected": 0
+        }
+      ],
+      "row_count": 93358,
+      "errors": []
+    },
+    {
+      "table": "seller_performance",
+      "status": "SUCCESS",
+      "checks": [
+        {
+          "check": "null_keys:seller_id",
+          "status": "PASSED",
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "check": "duplicate_keys:seller_id",
+          "status": "PASSED",
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "check": "non_negative:delivered_orders",
+          "status": "PASSED",
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "check": "non_negative:items_sold",
+          "status": "PASSED",
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "check": "non_negative:item_revenue",
+          "status": "PASSED",
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "check": "non_negative:freight_revenue",
+          "status": "PASSED",
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "check": "non_negative:average_item_price",
+          "status": "PASSED",
+          "actual": 0,
+          "expected": 0
+        }
+      ],
+      "row_count": 2970,
+      "errors": []
+    },
+    {
+      "table": "daily_revenue",
+      "status": "SUCCESS",
+      "checks": [
+        {
+          "check": "null_keys:purchase_date",
+          "status": "PASSED",
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "check": "duplicate_keys:purchase_date",
+          "status": "PASSED",
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "check": "non_negative:delivered_orders",
+          "status": "PASSED",
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "check": "non_negative:revenue",
+          "status": "PASSED",
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "check": "non_negative:item_revenue",
+          "status": "PASSED",
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "check": "non_negative:freight_revenue",
+          "status": "PASSED",
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "check": "non_negative:unique_customers",
+          "status": "PASSED",
+          "actual": 0,
+          "expected": 0
+        }
+      ],
+      "row_count": 612,
+      "errors": []
+    },
+    {
+      "table": "dim_customers",
+      "status": "SUCCESS",
+      "checks": [
+        {
+          "check": "null_keys:customer_id",
+          "status": "PASSED",
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "check": "duplicate_keys:customer_id",
+          "status": "PASSED",
+          "actual": 0,
+          "expected": 0
+        }
+      ],
+      "row_count": 99441,
+      "errors": []
+    }
+  ],
+  "summary": {
+    "tables_total": 5,
+    "tables_passed": 5,
+    "tables_failed": 0,
+    "checks_total": 24,
+    "checks_failed": 0
+  }
+}

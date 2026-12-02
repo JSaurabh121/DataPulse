@@ -12,3 +12,8 @@ logs/
 
 data/raw/
 data/lake/
+# Secrets and credentials
+*.pem
+*.key
+.aws/
+credentials

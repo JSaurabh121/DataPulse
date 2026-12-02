@@ -1,0 +1,68 @@
+{
+    "project": "DataPulse",
+    "report_type": "cross_engine_reconciliation",
+    "generated_at": "2026-12-01T05:43:47.929548+00:00",
+    "summary": {
+        "total_tables": 5,
+        "passed": 5,
+        "failed": 0,
+        "overall_status": "SUCCESS"
+    },
+    "results": [
+        {
+            "table": "fact_orders",
+            "status": "MATCH",
+            "counts": {
+                "pandas_gold": 99441,
+                "spark_gold": 99441,
+                "postgres_analytics": 99441,
+                "postgres_analytics_spark": 99441
+            },
+            "errors": {}
+        },
+        {
+            "table": "customer_lifetime_value",
+            "status": "MATCH",
+            "counts": {
+                "pandas_gold": 93358,
+                "spark_gold": 93358,
+                "postgres_analytics": 93358,
+                "postgres_analytics_spark": 93358
+            },
+            "errors": {}
+        },
+        {
+            "table": "seller_performance",
+            "status": "MATCH",
+            "counts": {
+                "pandas_gold": 2970,
+                "spark_gold": 2970,
+                "postgres_analytics": 2970,
+                "postgres_analytics_spark": 2970
+            },
+            "errors": {}
+        },
+        {
+            "table": "daily_revenue",
+            "status": "MATCH",
+            "counts": {
+                "pandas_gold": 612,
+                "spark_gold": 612,
+                "postgres_analytics": 612,
+                "postgres_analytics_spark": 612
+            },
+            "errors": {}
+        },
+        {
+            "table": "dim_customers",
+            "status": "MATCH",
+            "counts": {
+                "pandas_gold": 99441,
+                "spark_gold": 99441,
+                "postgres_analytics": 99441,
+                "postgres_analytics_spark": 99441
+            },
+            "errors": {}
+        }
+    ]
+}

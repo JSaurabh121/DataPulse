@@ -1,0 +1,19 @@
+
+FROM python:3.13-slim
+
+WORKDIR /app
+
+ENV PYTHONDONTWRITEBYTECODE=1
+ENV PYTHONUNBUFFERED=1
+
+RUN pip install --no-cache-dir \
+    streamlit==1.67.0 \
+    pandas==2.3.3 \
+    plotly==7.2.0 \
+    requests==2.34.2
+
+COPY frontend/ /app/frontend/
+
+EXPOSE 8501
+
+CMD ["streamlit", "run", "frontend/dashboard.py", "--server.address=0.0.0.0", "--server.port=8501"]
