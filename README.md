@@ -76,7 +76,7 @@ It also includes an AI-assisted analytics component designed to let users explor
 | Containerization | Docker |
 | Testing | Pytest |
 | CI/CD | GitHub Actions |
-| Cloud roadmap | AWS |
+| Cloud infrastructure | AWS EC2, Amazon S3 |
 
 ## Key Features
 
@@ -248,7 +248,7 @@ DataPulse/
 ### 1. Clone the Repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/JSaurabh121/DataPulse.git
 cd DataPulse
 ```
 
@@ -327,9 +327,30 @@ Current checks include:
 - Python syntax compilation.
 - dbt project parsing.
 
+## Deployment and Validation
+
+DataPulse is deployed on an AWS EC2 instance using Docker Compose.
+
+- Amazon S3 stores the data lake layers.
+- EC2 IAM role provides access to S3 without static AWS credentials.
+- Apache Airflow orchestrates the end-to-end pipeline.
+- PostgreSQL hosts the analytics warehouse.
+- Application services are accessed through secure SSH tunnels.
+
+### Verified Results
+
+| Validation | Result |
+|---|---:|
+| Airflow pipeline tasks | 10 successful |
+| dbt models | 9 successful |
+| dbt data tests | 30 passed |
+| Python tests | 27 passed |
+| Olist source datasets | 9 |
+
+The latest verified Airflow DAG run completed successfully, including ingestion, transformations, S3 upload, warehouse loading, and dbt validation.
+
 ## Future Enhancements
 
-- AWS S3-based data lake.
 - Managed Airflow deployment.
 - Cloud-based distributed processing.
 - Streaming ingestion.

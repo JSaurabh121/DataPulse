@@ -6,6 +6,30 @@ from sqlalchemy import text
 logger = logging.getLogger(__name__)
 
 
+def create_metadata_table(engine):
+    """Create the ingestion metadata table if it does not exist."""
+
+    query = text("""
+        CREATE TABLE IF NOT EXISTS metadata.ingestion_runs (
+            run_id BIGSERIAL PRIMARY KEY,
+            pipeline_name VARCHAR(255) NOT NULL,
+            source_name VARCHAR(255) NOT NULL,
+            target_table VARCHAR(255) NOT NULL,
+            status VARCHAR(50) NOT NULL,
+            rows_processed BIGINT DEFAULT 0,
+            file_hash VARCHAR(64),
+            error_message TEXT,
+            started_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+            completed_at TIMESTAMP
+        )
+    """)
+
+    with engine.begin() as connection:
+        connection.execute(query)
+
+    logger.info("Metadata ingestion_runs table is ready.")
+
+
 def calculate_file_hash(file_path: str) -> str:
     """Calculate SHA-256 fingerprint of a file."""
 

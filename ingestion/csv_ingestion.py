@@ -13,6 +13,7 @@ from ingestion.postgres_ingestion import (
 )
 
 from ingestion.metadata_tracker import (
+    create_metadata_table,
     calculate_file_hash,
     get_latest_successful_file_hash,
     start_ingestion_run,
@@ -114,6 +115,7 @@ def run_pipeline():
     try:
         create_schema(engine, "raw")
         create_schema(engine, "metadata")
+        create_metadata_table(engine)
 
         for file_name, table_name in OLIST_FILES.items():
 

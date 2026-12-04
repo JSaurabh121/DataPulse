@@ -11,7 +11,7 @@ services:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
 
     ports:
-      - "5432:5432"
+      - "127.0.0.1:5432:5432"
 
     volumes:
       - postgres_data:/var/lib/postgresql/data
@@ -37,7 +37,7 @@ services:
     command: standalone
 
     ports:
-      - "8080:8080"
+      - "127.0.0.1:8080:8080"
 
     environment:
       AIRFLOW__CORE__LOAD_EXAMPLES: "false"
@@ -54,8 +54,6 @@ services:
 
       AWS_DEFAULT_REGION: ap-south-1
       AWS_S3_BUCKET: datapulse-olist-data-lake-unique
-      AWS_SHARED_CREDENTIALS_FILE: /home/airflow/.aws/credentials
-      AWS_CONFIG_FILE: /home/airflow/.aws/config
 
     volumes:
       - ./orchestration/dags:/opt/airflow/dags
@@ -70,7 +68,6 @@ services:
       - ./uv.lock:/opt/airflow/project/uv.lock
       - airflow_data:/opt/airflow
       - ./storage:/opt/airflow/project/storage
-      - "${USERPROFILE}/.aws:/home/airflow/.aws:ro"
 
     depends_on:
       postgres:
@@ -86,7 +83,7 @@ services:
     restart: unless-stopped
 
     ports:
-      - "8000:8000"
+      - "127.0.0.1:8000:8000"
 
     environment:
       DATABASE_URL: postgresql+psycopg2://datapulse_user:${POSTGRES_PASSWORD}@postgres:5432/datapulse
@@ -118,7 +115,7 @@ services:
     restart: unless-stopped
 
     ports:
-      - "8501:8501"
+      - "127.0.0.1:8501:8501"
 
     environment:
       DATAPULSE_API_URL: http://api:8000

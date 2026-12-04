@@ -30,7 +30,7 @@ TABLE_KEYS = {
     "order_reviews": ["review_id"],
     "products": ["product_id"],
     "sellers": ["seller_id"],
-    "product_category_translation": ["product_category_name"],
+    "product_category_name_translation": ["product_category_name"],
 }
 
 INTEGER_COLUMNS = {
@@ -210,7 +210,7 @@ def main():
         "products",
         "sellers",
         "geolocation",
-        "product_category_translation",
+        "product_category_name_translation",
     ]
 
     try:

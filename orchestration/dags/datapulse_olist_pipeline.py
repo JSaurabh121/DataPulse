@@ -101,7 +101,7 @@ print('All 9 Olist source files are available.')
         bash_command=f"""
         set -e
         cd {PROJECT_DIR}
-        python -m spark.jobs.silver.silver_transformation
+        python -m spark.jobs.silver.silver_transformation_spark
         """,
     )
 
@@ -110,7 +110,7 @@ print('All 9 Olist source files are available.')
         bash_command=f"""
         set -e
         cd {PROJECT_DIR}
-        python -m spark.jobs.gold.gold_transformation
+        python -m spark.jobs.gold.gold_transformation_spark
         """,
     )
 
@@ -139,7 +139,8 @@ print('All 9 Olist source files are available.')
         cd {PROJECT_DIR}
         dbt run \
             --project-dir dbt \
-            --profiles-dir dbt
+            --profiles-dir dbt \
+            --log-path /tmp/datapulse-dbt-logs
         """,
     )
 
@@ -150,7 +151,8 @@ print('All 9 Olist source files are available.')
         cd {PROJECT_DIR}
         dbt test \
             --project-dir dbt \
-            --profiles-dir dbt
+            --profiles-dir dbt \
+            --log-path /tmp/datapulse-dbt-logs
         """,
     )
 

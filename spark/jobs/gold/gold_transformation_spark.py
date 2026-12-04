@@ -4,27 +4,9 @@ import logging
 from pathlib import Path
 
 # ============================================================
-# 1. WINDOWS HADOOP CONFIGURATION
-# ============================================================
-
-HADOOP_HOME = r"D:\hadoop-3.4.1\hadoop-3.4.1"
-
-os.environ["HADOOP_HOME"] = HADOOP_HOME
-os.environ["HADOOP_HOME_DIR"] = HADOOP_HOME
-os.environ["PATH"] = (
-    os.path.join(HADOOP_HOME, "bin")
-    + os.pathsep
-    + os.environ.get("PATH", "")
-)
-
-os.environ["JAVA_TOOL_OPTIONS"] = (
-    f"-Dhadoop.home.dir={HADOOP_HOME}"
-)
-
-PYTHON_EXECUTABLE = os.sys.executable
-
-os.environ["PYSPARK_PYTHON"] = PYTHON_EXECUTABLE
-os.environ["PYSPARK_DRIVER_PYTHON"] = PYTHON_EXECUTABLE
+# 1. PYTHON CONFIGURATION (LINUX / EC2)
+os.environ.setdefault("PYSPARK_PYTHON", os.sys.executable)
+os.environ.setdefault("PYSPARK_DRIVER_PYTHON", os.sys.executable)
 
 # ============================================================
 # 2. PYSPARK IMPORTS

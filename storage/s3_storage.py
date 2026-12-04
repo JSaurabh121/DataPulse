@@ -157,7 +157,14 @@ class S3Storage:
 
         results = {}
 
-        for layer in ("bronze", "silver", "gold"):
+        for layer in (
+            "bronze",
+            "silver",
+            "gold",
+            "silver_spark",
+            "gold_spark",
+            "quarantine_spark",
+        ):
             layer_path = lake_path / layer
 
             if not layer_path.is_dir():
