@@ -8,44 +8,32 @@ The platform processes raw transactional data through ingestion, transformation,
 
 ## 2. High-Level Architecture
 
-```text
-                 OLIST CSV DATA
-                       |
-                       v
-              PYTHON INGESTION
-                       |
-                       v
-                APACHE AIRFLOW
-                       |
-                       v
-              BRONZE DATA LAYER
-                       |
-                       v
-              SILVER DATA LAYER
-                       |
-                       v
-               GOLD DATA LAYER
-                       |
-                       v
-              POSTGRESQL WAREHOUSE
-                       |
-                       v
-                    DBT
-                       |
-             +---------+---------+
-             |                   |
-             v                   v
-          FASTAPI             STREAMLIT
-             |                   |
-             v                   v
-          API USERS          DASHBOARD
-             |
-             v
-       LANGCHAIN AI ASSISTANT
-             |
-             v
-       NATURAL LANGUAGE SQL
+
+```mermaid
+flowchart TD
+    A["Olist CSV Data<br/>9 datasets"] --> B["Python Ingestion<br/>Chunking and SHA256"]
+    B --> C["Apache Airflow<br/>10-task DAG"]
+    C --> D["Bronze Layer<br/>Raw Parquet"]
+    D --> E["Silver Layer<br/>Cleaned and Validated"]
+    E --> F["Gold Layer<br/>Business Analytics"]
+
+    F --> G["Amazon S3<br/>Cloud Data Lake"]
+    F --> H["PostgreSQL<br/>Analytics Warehouse"]
+
+    H --> I["dbt<br/>9 Models and 30 Tests"]
+
+    I --> J["FastAPI<br/>REST API"]
+    I --> K["Streamlit<br/>Analytics Dashboard"]
+
+    J --> L["API Consumers"]
+    K --> M["Analytics Users"]
+
+    N["AWS EC2<br/>Docker Compose"] -. Hosts .-> C
+    N -. Hosts .-> H
+    N -. Hosts .-> J
+    N -. Hosts .-> K
 ```
+
 
 ## 3. Technology Stack
 
