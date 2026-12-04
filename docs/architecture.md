@@ -162,6 +162,4 @@ DataPulse includes:
 
 ## 10. Deployment
 
-The current development environment uses Docker and local services.
-
-AWS deployment is a planned extension of the architecture, not a completed deployment.
+DataPulse is deployed on AWS EC2 using Docker Compose. The deployment includes Apache Airflow, PostgreSQL, FastAPI, and Streamlit. Amazon S3 stores cloud data lake outputs, with EC2 IAM role-based access. Application services are accessed through SSH tunnelling, with ports bound to localhost.
